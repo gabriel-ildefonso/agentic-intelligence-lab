@@ -1,0 +1,13 @@
+[project]
+name = "ibge-idhm-poc"
+version = "0.1.0"
+description = "PoC: Validate IBGE IDHM data access for 1991/2000/2010"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "openpyxl>=3.1.0",
+    "requests>=2.31.0",
+]
+
+[tool.uv.sources]
+# Use local packages for development

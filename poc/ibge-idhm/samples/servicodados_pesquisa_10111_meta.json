@@ -1,0 +1,36 @@
+{
+  "id": 10111,
+  "nome": "Índice de Desenvolvimento Humano municipal",
+  "descricao": null,
+  "contexto": "10",
+  "observacao": null,
+  "periodos": [
+    {
+      "fonte": [
+        "Programa das Nações Unidas para o Desenvolvimento - PNUD"
+      ],
+      "nota": [],
+      "periodo": "1991",
+      "versao": 1170,
+      "publicacao": "01/01/1995 10:00:00"
+    },
+    {
+      "fonte": [
+        "Programa das Nações Unidas para o Desenvolvimento - PNUD"
+      ],
+      "nota": [],
+      "periodo": "2000",
+      "versao": 1170,
+      "publicacao": "01/01/2004 10:00:00"
+    },
+    {
+      "fonte": [
+        "Programa das Nações Unidas para o Desenvolvimento - PNUD"
+      ],
+      "nota": [],
+      "periodo": "2010",
+      "versao": 1170,
+      "publicacao": "01/01/2014 10:00:00"
+    }
+  ]
+}
