@@ -44,6 +44,9 @@ agentic-intelligence-lab/
 
 - [PRD](docs/PRD.md)
 - [Architecture Decision Records](docs/architecture/)
+  - [ADR-0001 — Technology stack](docs/architecture/ADR-0001-stack.md)
+  - [ADR-0002 — Agent architecture (orchestrator + tools)](docs/architecture/ADR-0002-agent-architecture.md)
+  - [Contracts & data model (MVP)](docs/architecture/contracts.md)
 - [AI Fluency Evidence](docs/ai-fluency-evidence/)
 
 ## License
