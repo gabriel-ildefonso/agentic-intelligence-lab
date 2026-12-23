@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX-01 · 03 — Resposta concluída (estado principal)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F5F2;--surface:#fff;--surface-2:#FBFAF7;--ink:#1F1E1C;--ink-2:#5B574F;--ink-3:#8A857A;
+  --border:#E3E0D8;--border-strong:#C9C4B8;--border-input:#8A857A;
+  --accent:#0D5C55;--accent-deep:#0A4A44;--accent-soft:#E6F0EE;
+  --warn:#7A4A00;--warn-bg:#FBF1DE;--warn-line:#D9B874;
+  --danger:#B3261E;--danger-bg:#FBEDEA;--danger-line:#D99A92;
+  --ok:#1E6E3E;--ok-bg:#E9F3EC;--ok-line:#9CC4A6;
+  --r-card:10px;--r-ctl:6px;--r-chip:999px;
+  --sh1:0 1px 2px rgba(31,30,28,.05);--sh2:0 4px 12px rgba(31,30,28,.08);
+  --f-display:"Fraunces",Georgia,serif;--f-ui:"IBM Plex Sans",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-ui)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:var(--r-ctl);z-index:10}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wf-bar{background:var(--ink);color:#F6F5F2;font-size:12.5px;padding:8px 24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.wf-bar b{font-weight:600}
+.wf-bar .tag{background:rgba(255,255,255,.15);padding:1px 8px;border-radius:999px}
+.topbar{display:flex;align-items:center;gap:12px;background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;height:56px;position:sticky;top:0;z-index:5}
+.brand{font:600 17px var(--f-display);color:var(--ink)}
+.mv{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-deep);background:var(--accent-soft);padding:2px 8px;border-radius:var(--r-chip)}
+.topbar .spacer{flex:1}
+.dataline{font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
+.pmdis{font-size:12.5px;color:var(--ink-3);cursor:not-allowed;display:inline-flex;gap:6px;align-items:center}
+.pmdis .soon{font-size:10.5px;font-weight:600;color:var(--warn);background:var(--warn-bg);border-radius:999px;padding:1px 7px}
+.layout{max-width:1200px;margin:0 auto;padding:24px 24px 140px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
+@media(max-width:980px){.layout{grid-template-columns:1fr;padding:16px 12px 150px}}
+.col-main{display:grid;gap:16px;align-content:start;min-width:0}
+.rail{position:sticky;top:72px;display:grid;gap:16px}
+@media(max-width:980px){.rail{position:static}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--sh1);padding:16px}
+.card h2{font:600 15px var(--f-ui);margin:0 0 12px}
+.card h3.sub{font:600 12px var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:14px 0 6px}
+.qbubble{justify-self:end;max-width:85%;background:var(--accent-soft);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:14.5px}
+.qbubble .who{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-deep);display:block;margin-bottom:4px}
+.answer{padding:20px}
+.answer h1{font:600 24px/1.3 var(--f-display);margin:0 0 10px}
+.answer p.body{margin:0 0 12px;color:var(--ink)}
+.banner{display:flex;gap:10px;align-items:flex-start;border-radius:var(--r-ctl);padding:10px 14px;font-size:13.5px;border:1px solid;line-height:1.5;margin-bottom:14px}
+.banner.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.banner .bl{color:inherit;font-weight:600}
+.meta{font:12px/1.7 var(--f-mono);color:var(--ink-2);margin:0 0 6px}
+.block{margin-top:18px}
+.block-h{font:600 13px var(--f-ui);margin:0 0 8px;color:var(--ink-2);letter-spacing:.02em}
+table.data{border-collapse:collapse;width:100%;font-size:13.5px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface)}
+table.data th{background:var(--surface-2);text-align:left;font-weight:600;font-size:12px;color:var(--ink-2);padding:8px 12px;border-bottom:1px solid var(--border)}
+table.data td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+table.data tbody tr:last-child td,table.data tbody tr:last-child th{border-bottom:0}
+td.num{text-align:right;font-family:var(--f-mono);font-size:12.5px}
+.chartbox{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:12px}
+.chartbox svg{display:block;width:100%;height:auto}
+.chartbox figcaption,.mapbox figcaption{font-size:12px;color:var(--ink-2);margin-top:8px}
+.ax{stroke:var(--border-strong);stroke-width:1}
+.grid-l{stroke:var(--border);stroke-width:1;stroke-dasharray:3 3}
+.axlbl{font:11px var(--f-mono);fill:var(--ink-2)}
+.vlbl{font:600 11px var(--f-mono);fill:var(--accent-deep)}
+.mapbox{margin:18px 0 0}
+.map-canvas{position:relative;background:#EAF0EE;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.map-canvas svg{display:block;width:100%;height:auto}
+.map-zoom{position:absolute;top:10px;left:10px;display:grid;gap:4px}
+.map-zoom span{width:28px;height:28px;background:var(--surface);border:1px solid var(--border-strong);border-radius:6px;display:grid;place-items:center;font-weight:600;color:var(--ink-2);font-size:15px}
+.map-legend{position:absolute;bottom:10px;right:10px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:11px;color:var(--ink-2)}
+.map-legend .row{display:flex;align-items:center;gap:6px;margin-top:3px}
+.map-legend .sw{width:14px;height:10px;border-radius:2px;border:1px solid rgba(31,30,28,.15)}
+.map-attr{position:absolute;bottom:0;right:0;background:rgba(255,255,255,.85);font-size:10px;color:var(--ink-2);padding:2px 6px;border-top-left-radius:6px}
+.map-note{font-size:12px;color:var(--ink-2);margin:8px 0 0;max-width:70ch}
+.steps{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed var(--border)}
+.step:last-child{border-bottom:0}
+.step .ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:1.5px solid var(--border-strong);color:var(--ink-3);background:var(--surface)}
+.step.done .ico{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.step .nm{font-size:13.5px;font-weight:600;display:block}
+.step .dt{font-size:12px;color:var(--ink-2);display:block;margin-top:1px}
+.src{border:1px solid var(--border);border-radius:var(--r-ctl);padding:10px 12px;background:var(--surface-2);font-size:12.5px}
+.src .nm{font-weight:600;font-size:13px;margin-right:8px}
+.src a{color:var(--accent-deep)}
+.src .kv{font:11.5px/1.6 var(--f-mono);color:var(--ink-2);word-break:break-word}
+ol.methlist,ul.limlist{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-2);display:grid;gap:4px}
+.btn{font:500 14px var(--f-ui);padding:9px 18px;border-radius:var(--r-ctl);border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;min-height:38px}
+.btn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.composer{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;width:min(900px,calc(100% - 48px));background:var(--surface);border:1px solid var(--border-input);border-radius:12px;box-shadow:var(--sh2);padding:12px 16px;z-index:6}
+.composer textarea{width:100%;border:0;resize:none;font:inherit;font-size:15px;background:transparent;min-height:24px}
+.composer textarea:focus{outline:none}
+.composer .row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.hint{font-size:12px;color:var(--ink-3);flex:1}
+@media(max-width:640px){.btn{min-height:44px}.composer{width:calc(100% - 24px);bottom:12px}.answer{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="wf-bar"><b>UX-01 · Wireframe 03 — Resposta concluída</b><span class="tag">estado: done · validação pass</span><span class="tag">escopo: 1–5 (todos)</span><span>texto e números são ilustrativos</span></div>
+
+<header class="topbar">
+  <span class="brand">Agentic Intelligence Lab</span>
+  <span class="mv">MVP</span>
+  <span class="spacer"></span>
+  <span aria-label="Funcionalidades pós-MVP, indisponíveis"><span class="pmdis" aria-disabled="true">Histórico <span class="soon">em breve</span></span>&nbsp;&nbsp;<span class="pmdis" aria-disabled="true">Dashboard <span class="soon">em breve</span></span></span>
+  <span class="dataline">IBGE · IDHM 1991–2010</span>
+</header>
+
+<main id="main" class="layout">
+  <div class="col-main">
+    <div class="qbubble">
+      <span class="who">Você</span>
+      Como o IDHM dos municípios brasileiros evoluiu entre 1991, 2000 e 2010, e como ele se distribui hoje?
+    </div>
+
+    <article class="card answer" aria-labelledby="ans-h">
+      <div class="banner ok" role="status">
+        <span aria-hidden="true">✓</span>
+        <div><b>Validação: passou</b> — 6 checagens determinísticas (contagem de linhas, nulos, intervalo,
+        consistência entre edições, correspondência fonte↔resposta, benchmark). <a class="bl" href="#">Ver checagens</a></div>
+      </div>
+
+      <h1 id="ans-h">O IDHM municipal brasileiro avançou em todas as edições — com desaceleração após 2000.</h1>
+      <p class="body">Entre 1991 e 2010, o IDHM agregado subiu de 0,58 para 0,71 (+0,13). O ganho do período
+      2000–2010 (+0,05) foi menor que o do período anterior (+0,08). A dimensão <strong>renda</strong> é a que mais
+      se associa ao IDHM (Pearson r&nbsp;=&nbsp;0,81); educação e longevidade contribuem de forma mais moderada.
+      Na distribuição de 2010, os maiores índices se concentram no Sudeste e os menores no Norte — padrão presente
+      nas três edições.</p>
+      <p class="meta">IBGE · SIDRA · 3 edições · 42 s · 38,4k tokens · custo est. US$ 0,014 · snapshot 9f2c…a41e</p>
+
+      <section class="block" aria-labelledby="tbl-h">
+        <h2 class="block-h" id="tbl-h">Resultado tabular — IDHM agregado por edição</h2>
+        <table class="data">
+          <caption class="sr">IDHM agregado por edição, com variação entre edições consecutivas</caption>
+          <thead><tr><th scope="col">Edição</th><th scope="col">IDHM agregado</th><th scope="col">Variação</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1991</th><td class="num">0,58</td><td class="num">—</td></tr>
+            <tr><th scope="row">2000</th><td class="num">0,66</td><td class="num">+0,08</td></tr>
+            <tr><th scope="row">2010</th><td class="num">0,71</td><td class="num">+0,05</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="block" aria-labelledby="ln-h">
+        <h2 class="block-h" id="ln-h">Gráfico — evolução do IDHM agregado</h2>
+        <figure class="chartbox">
+          <svg viewBox="0 0 560 250" role="img" aria-label="Gráfico de linha: IDHM agregado 0,58 em 1991, 0,66 em 2000 e 0,71 em 2010 — crescimento contínuo com desaceleração no último período.">
+            <line class="grid-l" x1="56" y1="155" x2="530" y2="155"/>
+            <line class="grid-l" x1="56" y1="110" x2="530" y2="110"/>
+            <line class="grid-l" x1="56" y1="65"  x2="530" y2="65"/>
+            <line class="grid-l" x1="56" y1="20"  x2="530" y2="20"/>
+            <line class="ax" x1="56" y1="200" x2="530" y2="200"/>
+            <line class="ax" x1="56" y1="16"  x2="56"  y2="200"/>
+            <text class="axlbl" x="44" y="159" text-anchor="end">0,60</text>
+            <text class="axlbl" x="44" y="114" text-anchor="end">0,65</text>
+            <text class="axlbl" x="44" y="69"  text-anchor="end">0,70</text>
+            <text class="axlbl" x="44" y="24"  text-anchor="end">0,75</text>
+            <polyline points="110,173 290,101 470,56" fill="none" stroke="#0D5C55" stroke-width="2.5"/>
+            <circle cx="110" cy="173" r="4.5" fill="#0D5C55"/>
+            <circle cx="290" cy="101" r="4.5" fill="#0D5C55"/>
+            <circle cx="470" cy="56"  r="4.5" fill="#0D5C55"/>
+            <text class="vlbl" x="110" y="160" text-anchor="middle">0,58</text>
+            <text class="vlbl" x="290" y="88"  text-anchor="middle">0,66</text>
+            <text class="vlbl" x="470" y="43"  text-anchor="middle">0,71</text>
+            <text class="axlbl" x="110" y="222" text-anchor="middle">1991</text>
+            <text class="axlbl" x="290" y="222" text-anchor="middle">2000</text>
+            <text class="axlbl" x="470" y="222" text-anchor="middle">2010</text>
+          </svg>
+          <figcaption>Bloco <code>chart · kind=line</code> (presentation.render). Alternativa acessível: a tabela acima
+          contém os mesmos dados — o gráfico nunca é o único canal.</figcaption>
+        </figure>
+      </section>
+
+      <section class="block" aria-labelledby="sc-h">
+        <h2 class="block-h" id="sc-h">Gráfico — IDHM × renda per capita (2010)</h2>
+        <figure class="chartbox">
+          <svg viewBox="0 0 560 250" role="img" aria-label="Gráfico de dispersão: renda per capita versus IDHM de 2010, com correlação positiva (r = 0,81). Cada ponto é um município.">
+            <line class="grid-l" x1="56" y1="155" x2="530" y2="155"/>
+            <line class="grid-l" x1="56" y1="89"  x2="530" y2="89"/>
+            <line class="ax" x1="56" y1="200" x2="530" y2="200"/>
+            <line class="ax" x1="56" y1="16"  x2="56"  y2="200"/>
+            <text class="axlbl" x="44" y="159" text-anchor="end">0,60</text>
+            <text class="axlbl" x="44" y="93"  text-anchor="end">0,70</text>
+            <text class="axlbl" x="44" y="27"  text-anchor="end">0,80</text>
+            <circle cx="70"  cy="163" r="4" fill="#0A4A44" opacity=".75"/><circle cx="89"  cy="149" r="4" fill="#0A4A44" opacity=".75"/>
+            <circle cx="106" cy="134" r="4" fill="#0A4A44" opacity=".75"/><circle cx="123" cy="119" r="4" fill="#0A4A44" opacity=".75"/>
+            <circle cx="140" cy="112" r="4" fill="#0A4A44" opacity=".75"/><circle cx="154" cy="97"  r="4" fill="#0A4A44" opacity=".75"/>
+            <circle cx="173" cy="90"  r="4" fill="#0A4A44" opacity=".75"/><circle cx="195" cy="82"  r="4" fill="#0A4A44" opacity=".75"/>
+            <circle cx="223" cy="75"  r="4" fill="#0A4A44" opacity=".75"/><circle cx="265" cy="68"  r="4" fill="#0A4A44" opacity=".75"/>
+            <circle cx="335" cy="53"  r="4" fill="#0A4A44" opacity=".75"/><circle cx="419" cy="38"  r="4" fill="#0A4A44" opacity=".75"/>
+            <text class="axlbl" x="70"  y="222" text-anchor="middle">300</text>
+            <text class="axlbl" x="195" y="222" text-anchor="middle">700</text>
+            <text class="axlbl" x="335" y="222" text-anchor="middle">1.100</text>
+            <text class="axlbl" x="470" y="222" text-anchor="middle">1.500</text>
+          </svg>
+          <figcaption>Cada ponto = um município (amostra ilustrativa). <code>chart · kind=scatter</code>.
+          Correlação ≠ causalidade — sempre declarado nas limitações.</figcaption>
+        </figure>
+      </section>
+
+      <figure class="mapbox" aria-labelledby="map-h">
+        <h2 class="block-h" id="map-h">Mapa — distribuição do IDHM 2010 por município</h2>
+        <div class="map-canvas" role="img" aria-label="Mapa coroplético municipal (placeholder): municípios coloridos por faixa de IDHM 2010, do menor (claro) ao maior (escuro). Concentração de índices altos no Sudeste.">
+          <svg viewBox="0 0 560 300" aria-hidden="true">
+            <path d="M120 70 l44 -14 34 22 -10 38 -46 10 -26 -24 z" fill="#D7E5E2"/>
+            <path d="M180 130 l40 -10 28 26 -14 34 -44 4 -18 -28 z" fill="#A9C8C2"/>
+            <path d="M240 60 l46 -12 30 26 -12 36 -48 6 -20 -30 z" fill="#6FA39A"/>
+            <path d="M300 120 l44 -12 30 24 -10 36 -46 6 -22 -28 z" fill="#35756D"/>
+            <path d="M360 70 l42 -10 28 24 -12 34 -46 4 -18 -26 z" fill="#0D5C55"/>
+            <path d="M150 190 l42 -12 30 22 -10 34 -44 6 -22 -26 z" fill="#A9C8C2"/>
+            <path d="M220 180 l44 -10 28 24 -12 34 -46 4 -18 -26 z" fill="#6FA39A"/>
+            <path d="M290 190 l42 -12 30 22 -10 34 -44 6 -22 -26 z" fill="#D7E5E2"/>
+            <path d="M370 150 l44 -10 28 24 -12 34 -46 4 -18 -26 z" fill="#35756D"/>
+            <path d="M420 90 l40 -12 28 22 -10 34 -44 6 -18 -24 z" fill="#A9C8C2"/>
+            <path d="M90 140 l36 -10 24 20 -8 30 -40 4 -16 -22 z" fill="#D7E5E2"/>
+            <path d="M430 180 l38 -10 26 22 -10 30 -42 4 -16 -22 z" fill="#6FA39A"/>
+          </svg>
+          <div class="map-zoom" aria-hidden="true"><span>+</span><span>−</span></div>
+          <div class="map-legend" aria-hidden="true">
+            <div style="font-weight:600">IDHM 2010 (quantil)</div>
+            <div class="row"><span class="sw" style="background:#D7E5E2"></span>&lt; 0,60</div>
+            <div class="row"><span class="sw" style="background:#A9C8C2"></span>0,60–0,65</div>
+            <div class="row"><span class="sw" style="background:#6FA39A"></span>0,65–0,70</div>
+            <div class="row"><span class="sw" style="background:#35756D"></span>0,70–0,75</div>
+            <div class="row"><span class="sw" style="background:#0D5C55"></span>≥ 0,75</div>
+          </div>
+          <div class="map-attr">Leaflet · © OpenStreetMap</div>
+        </div>
+        <p class="map-note">Bloco <code>map</code>: renderizado quando a pergunta é geoespacial ou o
+        Presentation tool inclui o bloco. GeoJSON do snapshot (inline ≤ ~200 KB, ou via
+        <code>GET /snapshots/{id}/geojson</code>). Alternativa acessível: link “ver como tabela” com os
+        20 municípios de maior/menor IDHM — o mapa nunca é o único canal.</p>
+      </figure>
+    </article>
+  </div>
+
+  <aside class="rail" aria-label="Etapas, fontes e método da resposta">
+    <div class="card" aria-labelledby="steps-h">
+      <h2 id="steps-h">Etapas da execução</h2>
+      <ol class="steps">
+        <li class="step done"><span class="ico" aria-hidden="true">✓</span><span><span class="nm">Interpretação<span class="sr"> — concluída</span></span><span class="dt">IDHM 1991/2000/2010 · todos os municípios</span></span></li>
+        <li class="step done"><span class="ico" aria-hidden="true">✓</span><span><span class="nm">Fonte<span class="sr"> — concluída</span></span><span class="dt">IBGE SIDRA · 3 datasets (edições)</span></span></li>
+        <li class="step done"><span class="ico" aria-hidden="true">✓</span><span><span class="nm">Consulta<span class="sr"> — concluída</span></span><span class="dt">16.710 linhas · 3 snapshots</span></span></li>
+        <li class="step done"><span class="ico" aria-hidden="true">✓</span><span><span class="nm">Análise<span class="sr"> — concluída</span></span><span class="dt">tendência + correlação (Pearson)</span></span></li>
+        <li class="step done"><span class="ico" aria-hidden="true">✓</span><span><span class="nm">Validação<span class="sr"> — concluída</span></span><span class="dt">6 checagens · passou</span></span></li>
+        <li class="step done"><span class="ico" aria-hidden="true">✓</span><span><span class="nm">Apresentação<span class="sr"> — concluída</span></span><span class="dt">tabela + 2 gráficos + mapa</span></span></li>
+      </ol>
+    </div>
+    <div class="card" aria-labelledby="src-h">
+      <h2 id="src-h">Fontes &amp; método</h2>
+      <div class="src">
+        <span class="nm">IBGE — SIDRA</span><a href="https://sidra.ibge.gov.br/" target="_blank" rel="noopener">sidra.ibge.gov.br ↗</a>
+        <div class="kv">query: table=IDHM · séries: idhm, idhm_renda, idhm_educacao, idhm_longevidade</div>
+        <div class="kv">períodos: 1991, 2000, 2010 · obtido: 2026-12-23 15:04 UTC</div>
+        <div class="kv">sha256: 9f2c…a41e · snapshot: snap_idhm_91_00_10</div>
+      </div>
+      <h3 class="sub">Metodologia</h3>
+      <ol class="methlist">
+        <li>Consulta IDHM 1991/2000/2010 (IBGE SIDRA) e snapshot com hash.</li>
+        <li>Análise: tendência entre edições + variação por período.</li>
+        <li>Correlação de Pearson: IDHM × renda, educação, longevidade.</li>
+      </ol>
+      <h3 class="sub">Limitações</h3>
+      <ul class="limlist">
+        <li>A metodologia do IDHM mudou entre as edições (pesos e dims) — comparáveis com ressalva.</li>
+        <li>Correlação não implica causalidade.</li>
+        <li>Cobertura: 3 edições (1991, 2000, 2010); sem série 2020 no MVP.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<form class="composer" aria-label="Fazer uma pergunta">
+  <label class="sr" for="q">Sua pergunta sobre dados públicos</label>
+  <textarea id="q" rows="1" maxlength="500" placeholder="Ex.: Como o IDHM municipal evoluiu entre 1991, 2000 e 2010?"></textarea>
+  <div class="row">
+    <span class="hint">Enter envia · Shift+Enter quebra linha · 0/500</span>
+    <button class="btn" type="submit">Perguntar</button>
+  </div>
+</form>
+</body>
+</html>

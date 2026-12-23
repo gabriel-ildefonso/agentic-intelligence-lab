@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX-01 · Fluxo de navegação do MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F2;--surface:#fff;--ink:#1F1E1C;--ink-2:#5B574F;--border:#E3E0D8;--border-strong:#C9C4B8;
+--accent:#0D5C55;--accent-deep:#0A4A44;--accent-soft:#E6F0EE;--warn:#7A4A00;--warn-bg:#FBF1DE;--warn-line:#D9B874;
+--danger:#B3261E;--danger-bg:#FBEDEA;--danger-line:#D99A92;--ok:#1E6E3E;--ok-bg:#E9F3EC;--ok-line:#9CC4A6;
+--f-ui:"IBM Plex Sans",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace}
+body{margin:0;background:var(--bg);font:15px/1.5 var(--f-ui);color:var(--ink);padding:32px 24px 64px}
+.wrap{max-width:1160px;margin:0 auto}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-deep)}
+h1{font-size:26px;margin:6px 0 4px}
+p.sub{color:var(--ink-2);margin:0 0 24px;max-width:70ch}
+.diagram{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;box-shadow:0 1px 2px rgba(31,30,28,.05)}
+svg{display:block;width:100%;height:auto}
+.node rect{fill:var(--surface);stroke:var(--border-strong);stroke-width:1.5;rx:8}
+.node text{fill:var(--ink);font-family:var(--f-ui)}
+.node .t{font-size:14px;font-weight:600}
+.node .d{font-size:11.5px;fill:var(--ink-2);font-weight:400}
+.node.accent rect{fill:var(--accent-soft);stroke:var(--accent)}
+.node.accent .t{fill:var(--accent-deep)}
+.node.warn rect{fill:var(--warn-bg);stroke:var(--warn-line)}
+.node.warn .t{fill:var(--warn)}
+.node.danger rect{fill:var(--danger-bg);stroke:var(--danger-line)}
+.node.danger .t{fill:var(--danger)}
+.node.ok rect{fill:var(--ok-bg);stroke:var(--ok-line)}
+.node.ok .t{fill:var(--ok)}
+.node.future rect{fill:var(--bg);stroke:var(--border-strong);stroke-dasharray:5 4}
+.node.future .t{fill:var(--ink-2)}
+.edge{stroke:var(--border-strong);stroke-width:1.6;fill:none}
+.edge.main{stroke:var(--accent);stroke-width:2}
+.edge.lbl{fill:var(--ink-2);font-size:11.5px;font-family:var(--f-ui);stroke:none}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;font-size:12.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid var(--border-strong)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">UX-01 · Agentic Intelligence Lab · MVP</p>
+  <h1>Fluxo de navegação</h1>
+  <p class="sub">O MVP é um único fluxo vertical de execução em uma única rota (<code>/</code>). Cada pergunta cria uma
+  execução; o usuário acompanha as 6 etapas por polling (<code>GET /executions/{id}</code>) e recebe um de quatro desfechos:
+  resposta completa, resposta com avisos, recusa honesta ou erro técnico. Histórico e dashboard são pós-MVP (tracejado).</p>
+
+  <div class="diagram">
+  <svg viewBox="0 0 1120 700" role="img" aria-label="Fluxo: tela inicial vazia, pergunta digitada, execução com etapas ao vivo, e quatro desfechos: concluído com resposta, concluído com avisos, sem evidências suficientes, e erro técnico com retry. Pós-MVP: histórico e dashboard.">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#C9C4B8"/>
+      </marker>
+      <marker id="ahA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#0D5C55"/>
+      </marker>
+    </defs>
+
+    <!-- 1. Tela inicial -->
+    <g class="node">
+      <rect x="40" y="30" width="240" height="86"/>
+      <text class="t" x="60" y="62">1 · Tela inicial (vazia)</text>
+      <text class="d" x="60" y="84">Composer + sugestões + nota de</text>
+      <text class="d" x="60" y="100">cobertura (IBGE · IDHM 91/00/10)</text>
+    </g>
+
+    <!-- 2. Pergunta -->
+    <g class="node accent">
+      <rect x="360" y="30" width="240" height="86"/>
+      <text class="t" x="380" y="62">2 · Pergunta digitada</text>
+      <text class="d" x="380" y="84">Composer desabilitado durante</text>
+      <text class="d" x="380" y="100">a execução (uma por vez)</text>
+    </g>
+
+    <!-- 3. Execução -->
+    <g class="node accent">
+      <rect x="680" y="30" width="400" height="86"/>
+      <text class="t" x="700" y="62">3 · Execução em andamento</text>
+      <text class="d" x="700" y="84">Etapas ao vivo no rail: interpretação → fonte → consulta →</text>
+      <text class="d" x="700" y="100">análise → validação → apresentação · sem resposta parcial</text>
+    </g>
+
+    <path class="edge main" d="M280 73 H356" marker-end="url(#ahA)"/>
+    <path class="edge main" d="M600 73 H676" marker-end="url(#ahA)"/>
+    <text class="lbl" x="690" y="128">Cancelar disponível → "aborted"</text>
+
+    <!-- 4. Decisão -->
+    <polygon points="880,140 940,170 880,200 820,170" fill="none" stroke="#C9C4B8" stroke-width="1.5"/>
+    <text class="lbl" x="952" y="176" font-size="12.5" font-weight="600">desfecho da execução</text>
+    <path class="edge main" d="M880 116 V138" marker-end="url(#ahA)"/>
+
+    <!-- 4a. Concluído -->
+    <g class="node ok">
+      <rect x="30" y="240" width="300" height="150"/>
+      <text class="t" x="50" y="272">4a · Concluído (estado principal)</text>
+      <text class="d" x="50" y="296">Resposta: narrativa + tabela + gráfico/mapa</text>
+      <text class="d" x="50" y="314">banner de validação + meta (tempo, tokens)</text>
+      <text class="d" x="50" y="332">Rail: 6 etapas ✓ · query, período, hash</text>
+      <text class="d" x="50" y="350">+ metodologia + limitações</text>
+      <text class="d" x="50" y="376">→ nova pergunta reinicia o fluxo</text>
+    </g>
+
+    <!-- 4b. Concluído com avisos -->
+    <g class="node warn">
+      <rect x="360" y="240" width="300" height="150"/>
+      <text class="t" x="380" y="272">4b · Concluído com avisos</text>
+      <text class="d" x="380" y="296">Resposta como 4a; banner âmbar:</text>
+      <text class="d" x="380" y="314">ex.: 12 municípios sem dado em 2000.</text>
+      <text class="d" x="380" y="332">Aviso limita a afirmação; não bloqueia.</text>
+      <text class="d" x="380" y="376">→ nova pergunta reinicia o fluxo</text>
+    </g>
+
+    <!-- 4c. Sem evidências -->
+    <g class="node warn">
+      <rect x="690" y="240" width="400" height="150"/>
+      <text class="t" x="710" y="272">4c · Sem evidências (recusa honesta)</text>
+      <text class="d" x="710" y="296">Card âmbar/neutral: o que foi verificado (etapa onde parou),</text>
+      <text class="d" x="710" y="314">por que a fonte não cobre a pergunta, e 2–3 sugestões de</text>
+      <text class="d" x="710" y="332">reformulação dentro do escopo de dados do MVP.</text>
+      <text class="d" x="710" y="376">“Reformular pergunta” volta ao passo 2</text>
+    </g>
+
+    <!-- 4d. Erro -->
+    <g class="node danger">
+      <rect x="30" y="440" width="530" height="150"/>
+      <text class="t" x="50" y="472">4d · Erro técnico (retry) — 2 variantes</text>
+      <text class="d" x="50" y="496">source_unavailable (IBGE indisponível/quota) · budget_exhausted.</text>
+      <text class="d" x="50" y="514">Nunca apresenta resposta parcial como final. Ações: [Tentar</text>
+      <text class="d" x="50" y="532">novamente] [Simplificar pergunta]. Recusa honesta = estado 4c.</text>
+      <text class="d" x="50" y="566">→ retry volta ao passo 3 (nova execução, mesma pergunta)</text>
+    </g>
+
+    <!-- edges decisão (leque a partir do losango) -->
+    <path class="edge" d="M820 170 C 600 180, 350 195, 182 234" marker-end="url(#ah)"/>
+    <path class="edge" d="M880 200 C 880 218, 700 224, 514 234" marker-end="url(#ah)"/>
+    <path class="edge" d="M940 170 C 940 195, 900 210, 894 234" marker-end="url(#ah)"/>
+    <path class="edge" d="M880 200 C 700 215, 345 215, 345 240 C 345 345, 340 405, 300 434" marker-end="url(#ah)"/>
+
+    <!-- labels dos ramos -->
+    <text class="lbl" x="150" y="228" font-size="11">pass</text>
+    <text class="lbl" x="478" y="228" font-size="11">warn</text>
+    <text class="lbl" x="820" y="228" font-size="11">sem evidência</text>
+    <text class="lbl" x="355" y="420" font-size="11">falha técnica</text>
+
+    <!-- pós-MVP -->
+    <g class="node future">
+      <rect x="600" y="440" width="490" height="150"/>
+      <text class="t" x="620" y="472">Pós-MVP (indicado, sem wireframe detalhado)</text>
+      <text class="d" x="620" y="496">/historico — listagem de sessões/execuções, reabrir execução</text>
+      <text class="d" x="620" y="514">/dashboard — visões prontas (IDHM por região, rankings)</text>
+    </g>
+    <text class="lbl" x="620" y="556">Topbar: “Histórico”/“Dashboard” desabilitados · chip “em breve”</text>
+    <text class="lbl" x="620" y="576">Novas perguntas sempre vindas do composer, em qualquer estado.</text>
+  </svg>
+  </div>
+
+  <div class="legend">
+    <span><span class="dot" style="background:#E6F0EE;border-color:#0D5C55"></span> Ação do usuário / estado ativo</span>
+    <span><span class="dot" style="background:#E9F3EC;border-color:#9CC4A6"></span> Sucesso</span>
+    <span><span class="dot" style="background:#FBF1DE;border-color:#D9B874"></span> Aviso / recusa honesta (não é erro)</span>
+    <span><span class="dot" style="background:#FBEDEA;border-color:#D99A92"></span> Falha técnica (oferece retry)</span>
+    <span><span class="dot" style="background:#F6F5F2;border-style:dashed"></span> Pós-MVP</span>
+  </div>
+</div>
+</body>
+</html>

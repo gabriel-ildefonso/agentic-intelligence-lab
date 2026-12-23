@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX-01 · 04 — Concluída com avisos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F5F2;--surface:#fff;--surface-2:#FBFAF7;--ink:#1F1E1C;--ink-2:#5B574F;--ink-3:#8A857A;
+  --border:#E3E0D8;--border-strong:#C9C4B8;--border-input:#8A857A;
+  --accent:#0D5C55;--accent-deep:#0A4A44;--accent-soft:#E6F0EE;
+  --warn:#7A4A00;--warn-bg:#FBF1DE;--warn-line:#D9B874;
+  --danger:#B3261E;--danger-bg:#FBEDEA;--danger-line:#D99A92;
+  --ok:#1E6E3E;--ok-bg:#E9F3EC;--ok-line:#9CC4A6;
+  --r-card:10px;--r-ctl:6px;--r-chip:999px;
+  --sh1:0 1px 2px rgba(31,30,28,.05);--sh2:0 4px 12px rgba(31,30,28,.08);
+  --f-display:"Fraunces",Georgia,serif;--f-ui:"IBM Plex Sans",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-ui)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:var(--r-ctl);z-index:10}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wf-bar{background:var(--ink);color:#F6F5F2;font-size:12.5px;padding:8px 24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.wf-bar b{font-weight:600}
+.wf-bar .tag{background:rgba(255,255,255,.15);padding:1px 8px;border-radius:999px}
+.topbar{display:flex;align-items:center;gap:12px;background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;height:56px;position:sticky;top:0;z-index:5}
+.brand{font:600 17px var(--f-display);color:var(--ink)}
+.mv{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-deep);background:var(--accent-soft);padding:2px 8px;border-radius:var(--r-chip)}
+.topbar .spacer{flex:1}
+.dataline{font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
+.pmdis{font-size:12.5px;color:var(--ink-3);cursor:not-allowed;display:inline-flex;gap:6px;align-items:center}
+.pmdis .soon{font-size:10.5px;font-weight:600;color:var(--warn);background:var(--warn-bg);border-radius:999px;padding:1px 7px}
+.layout{max-width:1200px;margin:0 auto;padding:24px 24px 140px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
+@media(max-width:980px){.layout{grid-template-columns:1fr;padding:16px 12px 150px}}
+.col-main{display:grid;gap:16px;align-content:start;min-width:0}
+.rail{position:sticky;top:72px;display:grid;gap:16px}
+@media(max-width:980px){.rail{position:static}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--sh1);padding:16px}
+.card h2{font:600 15px var(--f-ui);margin:0 0 12px}
+.card h3.sub{font:600 12px var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:14px 0 6px}
+.qbubble{justify-self:end;max-width:85%;background:var(--accent-soft);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:14.5px}
+.qbubble .who{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-deep);display:block;margin-bottom:4px}
+.answer{padding:20px}
+.answer h1{font:600 24px/1.3 var(--f-display);margin:0 0 10px}
+.answer p.body{margin:0 0 12px}
+.banner{display:flex;gap:10px;align-items:flex-start;border-radius:var(--r-ctl);padding:10px 14px;font-size:13.5px;border:1px solid;line-height:1.5;margin-bottom:14px}
+.banner.warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn)}
+.banner .bl{color:inherit;font-weight:600}
+.meta{font:12px/1.7 var(--f-mono);color:var(--ink-2);margin:0 0 6px}
+.block{margin-top:18px}
+.block-h{font:600 13px var(--f-ui);margin:0 0 8px;color:var(--ink-2);letter-spacing:.02em}
+table.data{border-collapse:collapse;width:100%;font-size:13.5px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface)}
+table.data th{background:var(--surface-2);text-align:left;font-weight:600;font-size:12px;color:var(--ink-2);padding:8px 12px;border-bottom:1px solid var(--border)}
+table.data td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+table.data tbody tr:last-child td,table.data tbody tr:last-child th{border-bottom:0}
+td.num{text-align:right;font-family:var(--f-mono);font-size:12.5px}
+.mapbox{margin:18px 0 0}
+.map-canvas{position:relative;background:#EAF0EE;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.map-canvas svg{display:block;width:100%;height:auto}
+.map-zoom{position:absolute;top:10px;left:10px;display:grid;gap:4px}
+.map-zoom span{width:28px;height:28px;background:var(--surface);border:1px solid var(--border-strong);border-radius:6px;display:grid;place-items:center;font-weight:600;color:var(--ink-2);font-size:15px}
+.map-legend{position:absolute;bottom:10px;right:10px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:11px;color:var(--ink-2)}
+.map-legend .row{display:flex;align-items:center;gap:6px;margin-top:3px}
+.map-legend .sw{width:14px;height:10px;border-radius:2px;border:1px solid rgba(31,30,28,.15)}
+.map-attr{position:absolute;bottom:0;right:0;background:rgba(255,255,255,.85);font-size:10px;color:var(--ink-2);padding:2px 6px;border-top-left-radius:6px}
+.map-note{font-size:12px;color:var(--ink-2);margin:8px 0 0;max-width:70ch}
+.steps{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed var(--border)}
+.step:last-child{border-bottom:0}
+.step .ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:1.5px solid var(--border-strong);color:var(--ink-3);background:var(--surface)}
+.step.done .ico{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.step.warn .ico{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn)}
+.step .nm{font-size:13.5px;font-weight:600;display:block}
+.step .dt{font-size:12px;color:var(--ink-2);display:block;margin-top:1px}
+.src{border:1px solid var(--border);border-radius:var(--r-ctl);padding:10px 12px;background:var(--surface-2);font-size:12.5px}
+.src .nm{font-weight:600;font-size:13px;margin-right:8px}
+.src a{color:var(--accent-deep)}
+.src .kv{font:11.5px/1.6 var(--f-mono);color:var(--ink-2);word-break:break-word}
+ol.methlist,ul.limlist{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-2);display:grid;gap:4px}
+.btn{font:500 14px var(--f-ui);padding:9px 18px;border-radius:var(--r-ctl);border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;min-height:38px}
+.btn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.composer{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;width:min(900px,calc(100% - 48px));background:var(--surface);border:1px solid var(--border-input);border-radius:12px;box-shadow:var(--sh2);padding:12px 16px;z-index:6}
+.composer textarea{width:100%;border:0;resize:none;font:inherit;font-size:15px;background:transparent;min-height:24px}
+.composer textarea:focus{outline:none}
+.composer .row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.hint{font-size:12px;color:var(--ink-3);flex:1}
+@media(max-width:640px){.btn{min-height:44px}.composer{width:calc(100% - 24px);bottom:12px}.answer{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="wf-bar"><b>UX-01 · Wireframe 04 — Concluída com avisos</b><span class="tag">estado: done · validação warn</span><span class="tag">escopo: 2–5</span><span>texto e números são ilustrativos</span></div>
+
+<header class="topbar">
+  <span class="brand">Agentic Intelligence Lab</span>
+  <span class="mv">MVP</span>
+  <span class="spacer"></span>
+  <span aria-label="Funcionalidades pós-MVP, indisponíveis"><span class="pmdis" aria-disabled="true">Histórico <span class="soon">em breve</span></span>&nbsp;&nbsp;<span class="pmdis" aria-disabled="true">Dashboard <span class="soon">em breve</span></span></span>
+  <span class="dataline">IBGE · IDHM 1991–2010</span>
+</header>
+
+<main id="main" class="layout">
+  <div class="col-main">
+    <div class="qbubble">
+      <span class="who">Você</span>
+      Qual o IDHM dos municípios de Minas Gerais na edição 2010?
+    </div>
+
+    <article class="card answer" aria-labelledby="ans-h">
+      <div class="banner warn" role="status">
+        <span aria-hidden="true">!</span>
+        <div><b>Validação com avisos</b> — 12 municípios de MG não têm registro de IDHM na edição 2010 e foram
+        <u>excluídos do resultado</u> (a estatística abaixo cobre 841 municípios). <a class="bl" href="#">Ver avisos e lista</a></div>
+      </div>
+
+      <h1 id="ans-h">O IDHM médio de MG com dado na edição 2010 é 0,68.</h1>
+      <p class="body">Dos 853 municípios mineiros, 841 têm registro de IDHM na edição 2010. O índice médio é 0,68
+      (mediana 0,67); o maior observado é 0,79 e o menor, 0,55. <strong>Atenção:</strong> os 12 municípios sem
+      registro ficam de fora — a média não representa o estado inteiro. A lista dos excluídos está no trace da execução.</p>
+      <p class="meta">IBGE · SIDRA · edição 2010 · filtro uf=MG · 21 s · 12,1k tokens · custo est. US$ 0,006</p>
+
+      <section class="block" aria-labelledby="tbl-h">
+        <h2 class="block-h" id="tbl-h">Resultado tabular — IDHM 2010 · Minas Gerais</h2>
+        <table class="data">
+          <caption class="sr">Estatísticas do IDHM 2010 para municípios de Minas Gerais com registro</caption>
+          <thead><tr><th scope="col">Métrica</th><th scope="col">Valor</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Municípios com registro</th><td class="num">841</td></tr>
+            <tr><th scope="row">Municípios sem registro (excluídos)</th><td class="num">12</td></tr>
+            <tr><th scope="row">IDHM médio</th><td class="num">0,68</td></tr>
+            <tr><th scope="row">Mediana</th><td class="num">0,67</td></tr>
+            <tr><th scope="row">Mínimo · Máximo</th><td class="num">0,55 · 0,79</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <figure class="mapbox" aria-labelledby="map-h">
+        <h2 class="block-h" id="map-h">Mapa — IDHM 2010 por município de MG</h2>
+        <div class="map-canvas" role="img" aria-label="Mapa coroplético municipal de Minas Gerais (placeholder): municípios coloridos por faixa de IDHM 2010. Municípios sem registro aparecem sem cor e listados no trace.">
+          <svg viewBox="0 0 560 300" aria-hidden="true">
+            <path d="M150 80 l48 -16 36 26 -12 40 -50 8 -28 -28 z" fill="#A9C8C2"/>
+            <path d="M230 120 l46 -12 32 26 -12 38 -50 6 -22 -30 z" fill="#6FA39A"/>
+            <path d="M310 80 l44 -14 32 24 -12 36 -48 8 -22 -26 z" fill="#35756D"/>
+            <path d="M200 170 l46 -12 32 24 -12 36 -48 6 -24 -28 z" fill="#D7E5E2"/>
+            <path d="M280 190 l44 -12 30 24 -10 34 -46 6 -22 -26 z" fill="#A9C8C2"/>
+            <path d="M370 140 l44 -12 30 24 -12 34 -46 6 -20 -26 z" fill="#0D5C55"/>
+            <path d="M120 150 l38 -10 26 22 -10 30 -42 6 -16 -24 z" fill="#6FA39A"/>
+            <path d="M400 200 l36 -10 24 20 -8 28 -38 4 -18 -22 z" fill="none" stroke="#C9C4B8" stroke-dasharray="4 3"/>
+          </svg>
+          <div class="map-zoom" aria-hidden="true"><span>+</span><span>−</span></div>
+          <div class="map-legend" aria-hidden="true">
+            <div style="font-weight:600">IDHM 2010 (quantil)</div>
+            <div class="row"><span class="sw" style="background:#D7E5E2"></span>&lt; 0,60</div>
+            <div class="row"><span class="sw" style="background:#A9C8C2"></span>0,60–0,65</div>
+            <div class="row"><span class="sw" style="background:#6FA39A"></span>0,65–0,70</div>
+            <div class="row"><span class="sw" style="background:#35756D"></span>0,70–0,75</div>
+            <div class="row"><span class="sw" style="background:#0D5C55"></span>≥ 0,75</div>
+            <div class="row"><span class="sw" style="border-style:dashed;background:transparent"></span>sem registro</div>
+          </div>
+          <div class="map-attr">Leaflet · © OpenStreetMap</div>
+        </div>
+        <p class="map-note">O contorno tracejado = município sem registro na edição (não é cor da escala — é ausência
+        de dado, representada como categoria própria). Alternativa acessível: “ver como tabela” com os 12 excluídos
+        e o ranking completo.</p>
+      </figure>
+    </article>
+  </div>
+
+  <aside class="rail" aria-label="Etapas, fontes e método da resposta">
+    <div class="card" aria-labelledby="steps-h">
+      <h2 id="steps-h">Etapas da execução</h2>
+      <ol class="steps">
+        <li class="step done"><span class="ico" aria-hidden="true">✓</span><span><span class="nm">Interpretação<span class="sr"> — concluída</span></span><span class="dt">IDHM 2010 · filtro uf=MG</span></span></li>
+        <li class="step done"><span class="ico" aria-hidden="true">✓</span><span><span class="nm">Fonte<span class="sr"> — concluída</span></span><span class="dt">IBGE SIDRA · dataset idhm_2010</span></span></li>
+        <li class="step done"><span class="ico" aria-hidden="true">✓</span><span><span class="nm">Consulta<span class="sr"> — concluída</span></span><span class="dt">853 linhas · 1 snapshot</span></span></li>
+        <li class="step done"><span class="ico" aria-hidden="true">✓</span><span><span class="nm">Análise<span class="sr"> — concluída</span></span><span class="dt">distribuição + agregados</span></span></li>
+        <li class="step warn"><span class="ico" aria-hidden="true">!</span><span><span class="nm">Validação<span class="sr"> — concluída com avisos</span></span><span class="dt">6 checagens · 1 aviso: 12 sem registro</span></span></li>
+        <li class="step done"><span class="ico" aria-hidden="true">✓</span><span><span class="nm">Apresentação<span class="sr"> — concluída</span></span><span class="dt">tabela + mapa</span></span></li>
+      </ol>
+    </div>
+    <div class="card" aria-labelledby="src-h">
+      <h2 id="src-h">Fontes &amp; método</h2>
+      <div class="src">
+        <span class="nm">IBGE — SIDRA</span><a href="https://sidra.ibge.gov.br/" target="_blank" rel="noopener">sidra.ibge.gov.br ↗</a>
+        <div class="kv">query: table=IDHM · dataset idhm_2010 · filtro uf=MG</div>
+        <div class="kv">período: 2010 · obtido: 2026-12-23 15:22 UTC</div>
+        <div class="kv">sha256: 41ab…77d2 · snapshot: snap_idhm_2010</div>
+      </div>
+      <h3 class="sub">Metodologia</h3>
+      <ol class="methlist">
+        <li>Consulta IDHM 2010 com filtro UF=MG (IBGE SIDRA).</li>
+        <li>Agregados determinísticos: contagem, média, mediana, min/max.</li>
+        <li>Validação: checagem de contagem e de nulos por município.</li>
+      </ol>
+      <h3 class="sub">Limitações</h3>
+      <ul class="limlist">
+        <li>12 municípios sem registro na edição 2010 — excluídos; média não representa o estado inteiro.</li>
+        <li>A metodologia do IDHM mudou entre edições — 2010 isolado não é comparável a 1991 sem ressalva.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<form class="composer" aria-label="Fazer uma pergunta">
+  <label class="sr" for="q">Sua pergunta sobre dados públicos</label>
+  <textarea id="q" rows="1" maxlength="500" placeholder="Ex.: Como o IDHM municipal evoluiu entre 1991, 2000 e 2010?"></textarea>
+  <div class="row">
+    <span class="hint">Enter envia · Shift+Enter quebra linha · 0/500</span>
+    <button class="btn" type="submit">Perguntar</button>
+  </div>
+</form>
+</body>
+</html>

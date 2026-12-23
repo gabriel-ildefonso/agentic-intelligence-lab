@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX-01 · Wireframes — Chat analítico (MVP)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F5F2;--surface:#fff;--surface-2:#FBFAF7;--ink:#1F1E1C;--ink-2:#5B574F;--ink-3:#8A857A;
+  --border:#E3E0D8;--border-strong:#C9C4B8;--accent:#0D5C55;--accent-deep:#0A4A44;--accent-soft:#E6F0EE;
+  --warn:#7A4A00;--warn-bg:#FBF1DE;--warn-line:#D9B874;--danger:#B3261E;--danger-bg:#FBEDEA;--danger-line:#D99A92;
+  --ok:#1E6E3E;--ok-bg:#E9F3EC;--ok-line:#9CC4A6;
+  --r-card:10px;--r-ctl:6px;--r-chip:999px;--sh1:0 1px 2px rgba(31,30,28,.05);
+  --f-display:"Fraunces",Georgia,serif;--f-ui:"IBM Plex Sans",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-ui);padding:48px 24px}
+.wrap{max-width:1000px;margin:0 auto}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-deep);margin:0 0 6px}
+h1{font:600 30px/1.25 var(--f-display);margin:0 0 8px}
+p.sub{color:var(--ink-2);max-width:72ch;margin:0 0 28px}
+h2{font:600 20px/1.3 var(--f-display);margin:36px 0 12px}
+a{color:var(--accent-deep)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.wf{display:block;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--sh1);padding:16px;text-decoration:none;color:var(--ink)}
+.wf:hover{border-color:var(--accent)}
+.wf .num{font:500 12px var(--f-mono);color:var(--ink-3)}
+.wf .t{font:600 16px var(--f-ui);margin:2px 0 4px}
+.wf .d{font-size:13px;color:var(--ink-2);margin:0 0 10px}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:var(--r-chip);border:1px solid var(--border);margin:0 6px 0 0}
+.chip.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-line)}
+.chip.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+.chip.danger{background:var(--danger-bg);color:var(--danger);border-color:var(--danger-line)}
+.chip.accent{background:var(--accent-soft);color:var(--accent-deep)}
+.chip.neutral{background:var(--surface-2);color:var(--ink-2)}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);overflow:hidden;font-size:13px}
+th{font:500 12px var(--f-ui);text-align:left;color:var(--ink-2);padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+td{padding:8px 12px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:0}
+td.c{text-align:center}
+.note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-ctl);padding:12px 16px;font-size:13px;margin-top:28px}
+code{font-family:var(--f-mono);font-size:12.5px;background:var(--surface-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">UX-01 · Agentic Intelligence Lab · MVP</p>
+  <h1>Wireframes — chat analítico</h1>
+  <p class="sub">Seis telas-estado de alta fidelidade cobrindo o escopo MVP. Abra cada arquivo diretamente no
+  navegador (são autocontidos). Textos e números são <strong>ilustrativos</strong> — os contratos reais estão em
+  <code>docs/architecture/contracts.md</code>.</p>
+
+  <div class="grid">
+    <a class="wf" href="01-empty.html">
+      <span class="num">01</span>
+      <p class="t">Tela inicial</p>
+      <p class="d">Estado vazio: composer + sugestões de perguntas + nota de cobertura de dados (IBGE · IDHM 91/00/10).</p>
+      <span class="chip neutral">vazio</span><span class="chip accent">escopo 1</span>
+    </a>
+    <a class="wf" href="02-running.html">
+      <span class="num">02</span>
+      <p class="t">Execução em andamento</p>
+      <p class="d">Loading honesto: 6 etapas ao vivo no rail, sem resposta parcial, composer desabilitado, cancelar disponível.</p>
+      <span class="chip accent">loading</span><span class="chip accent">escopo 4</span>
+    </a>
+    <a class="wf" href="03-answer.html">
+      <span class="num">03</span>
+      <p class="t">Resposta concluída (estado principal)</p>
+      <p class="d">Narrativa + banner de validação + tabela + gráfico (linha e dispersão) + mapa municipal + fontes/método/limitações.</p>
+      <span class="chip ok">done · pass</span><span class="chip accent">escopo 1–5</span>
+    </a>
+    <a class="wf" href="04-warn.html">
+      <span class="num">04</span>
+      <p class="t">Concluída com avisos</p>
+      <p class="d">Mesma resposta, mas com banner âmbar de validação (ex.: municípios sem dado excluídos). Aviso limita a afirmação, não bloqueia.</p>
+      <span class="chip warn">done · warn</span><span class="chip accent">escopo 2–5</span>
+    </a>
+    <a class="wf" href="05-refusal.html">
+      <span class="num">05</span>
+      <p class="t">Sem evidências suficientes (recusa honesta)</p>
+      <p class="d">O sistema diz que não sabe: o que foi verificado, por que não há fonte aderente, e sugestões de reformulação dentro do escopo.</p>
+      <span class="chip warn">failed_incomplete</span><span class="chip accent">escopo 4–5</span>
+    </a>
+    <a class="wf" href="06-error.html">
+      <span class="num">06</span>
+      <p class="t">Erro técnico + retry</p>
+      <p class="d">Falha de fonte/orçamento: nada foi inventado, ações [Tentar novamente] [Simplificar pergunta], variantes de status mapeadas.</p>
+      <span class="chip danger">failed · budget</span><span class="chip accent">escopo 4</span>
+    </a>
+  </div>
+
+  <h2>Cobertura do escopo MVP</h2>
+  <table>
+    <thead><tr><th>Ponto do escopo</th><th class="c">01</th><th class="c">02</th><th class="c">03</th><th class="c">04</th><th class="c">05</th><th class="c">06</th></tr></thead>
+    <tbody>
+      <tr><td>1 · Chat analítico (entrada + resposta estruturada)</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+      <tr><td>2 · Resultado tabular + gráfico</td><td class="c">—</td><td class="c">—</td><td class="c">●</td><td class="c">●</td><td class="c">—</td><td class="c">—</td></tr>
+      <tr><td>3 · Mapa (quando geoespacial)</td><td class="c">—</td><td class="c">—</td><td class="c">●</td><td class="c">●</td><td class="c">—</td><td class="c">—</td></tr>
+      <tr><td>4 · Acompanhamento das etapas de execução</td><td class="c">—</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+      <tr><td>5 · Painel de fontes (fonte, metodologia, limitações)</td><td class="c">cobertura</td><td class="c">vazio</td><td class="c">●</td><td class="c">●</td><td class="c">vazio</td><td class="c">vazio</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Documentos relacionados</h2>
+  <p>
+    <a href="../nav-flow.html">Fluxo de navegação</a> ·
+    <a href="../design-system.html">Design system (tokens)</a> ·
+    <a href="../component-spec.md">Especificação de componentes (handoff Angular)</a> ·
+    <a href="../README.md">README — como visualizar</a>
+  </p>
+
+  <div class="note">Estados especificados: <strong>loading</strong> (02) · <strong>erro</strong> (06) ·
+  <strong>vazio</strong> (01 e painéis vazios em 02/05/06) · <strong>aviso</strong> (04) ·
+  <strong>recusa honesta — “sem evidências suficientes”</strong> (05). Acessibilidade (contraste AA, teclado, ARIA)
+  está documentada em <code>component-spec.md</code> §7 e nos próprios arquivos (skip link, foco visível, live regions).</div>
+</div>
+</body>
+</html>

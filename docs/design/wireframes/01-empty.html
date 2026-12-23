@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX-01 · 01 — Tela inicial (estado vazio)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F5F2;--surface:#fff;--surface-2:#FBFAF7;--ink:#1F1E1C;--ink-2:#5B574F;--ink-3:#8A857A;
+  --border:#E3E0D8;--border-strong:#C9C4B8;--border-input:#8A857A;
+  --accent:#0D5C55;--accent-deep:#0A4A44;--accent-soft:#E6F0EE;
+  --warn:#7A4A00;--warn-bg:#FBF1DE;--danger:#B3261E;--danger-bg:#FBEDEA;--ok:#1E6E3E;--ok-bg:#E9F3EC;
+  --r-card:10px;--r-ctl:6px;--r-chip:999px;
+  --sh1:0 1px 2px rgba(31,30,28,.05);--sh2:0 4px 12px rgba(31,30,28,.08);
+  --f-display:"Fraunces",Georgia,serif;--f-ui:"IBM Plex Sans",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-ui)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:var(--r-ctl);z-index:10}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wf-bar{background:var(--ink);color:#F6F5F2;font-size:12.5px;padding:8px 24px;display:flex;gap:16px;flex-wrap:wrap}
+.wf-bar b{font-weight:600}
+.wf-bar .tag{background:rgba(255,255,255,.15);padding:1px 8px;border-radius:999px}
+.topbar{display:flex;align-items:center;gap:12px;background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;height:56px;position:sticky;top:0;z-index:5}
+.brand{font:600 17px var(--f-display);color:var(--ink)}
+.mv{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-deep);background:var(--accent-soft);padding:2px 8px;border-radius:var(--r-chip)}
+.topbar .spacer{flex:1}
+.dataline{font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
+.postmvp{display:flex;gap:8px;align-items:center}
+.pmdis{font-size:12.5px;color:var(--ink-3);cursor:not-allowed;display:inline-flex;gap:6px;align-items:center}
+.pmdis .soon{font-size:10.5px;font-weight:600;color:var(--warn);background:var(--warn-bg);border-radius:999px;padding:1px 7px}
+.app{max-width:900px;margin:0 auto;padding:32px 24px 120px}
+.empty{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--sh1);padding:56px 48px;text-align:center}
+.overline{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-deep);margin:0 0 12px}
+.empty h1{font:600 30px/1.25 var(--f-display);margin:0 0 12px;max-width:22ch;margin-left:auto;margin-right:auto}
+.empty .lead{color:var(--ink-2);max-width:56ch;margin:0 auto 28px;font-size:15px}
+.starters{display:grid;gap:10px;max-width:640px;margin:0 auto 24px;text-align:left}
+.starter{display:flex;align-items:center;gap:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-ctl);padding:12px 16px;cursor:pointer;font:inherit;text-align:left;min-height:44px}
+.starter:hover,.starter:focus-visible{border-color:var(--accent);background:var(--accent-soft)}
+.starter .n{font-family:var(--f-mono);font-size:12px;color:var(--ink-3);flex:0 0 auto}
+.starter .q{font-size:14px;font-weight:500}
+.coverage{display:inline-block;font-size:12.5px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-chip);padding:5px 14px;margin-bottom:16px}
+.coverage b{color:var(--accent-deep);font-weight:600}
+.note{font-size:12.5px;color:var(--ink-3);margin:8px 0 0}
+.composer{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;width:min(900px,calc(100% - 48px));background:var(--surface);border:1px solid var(--border-input);border-radius:12px;box-shadow:var(--sh2);padding:12px 16px}
+.composer:focus-within{border-color:var(--accent)}
+.composer textarea{width:100%;border:0;resize:none;font:inherit;font-size:15px;background:transparent;min-height:24px}
+.composer textarea:focus{outline:none}
+.composer .row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.hint{font-size:12px;color:var(--ink-3);flex:1}
+.btn{font:500 14px var(--f-ui);padding:9px 18px;border-radius:var(--r-ctl);border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;min-height:38px}
+.btn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:640px){.app{padding:16px 12px 140px}.empty{padding:32px 20px}.composer{width:calc(100% - 24px);bottom:12px}.btn{min-height:44px}.starter{min-height:48px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="wf-bar"><b>UX-01 · Wireframe 01 — Tela inicial</b><span class="tag">estado: vazio</span><span class="tag">escopo: 1 (chat) · 5 (cobertura de dados)</span><span>texto e números são ilustrativos</span></div>
+
+<header class="topbar">
+  <span class="brand">Agentic Intelligence Lab</span>
+  <span class="mv">MVP</span>
+  <span class="spacer"></span>
+  <span class="postmvp" aria-label="Funcionalidades pós-MVP, indisponíveis"><span class="pmdis" aria-disabled="true">Histórico <span class="soon">em breve</span></span><span class="pmdis" aria-disabled="true">Dashboard <span class="soon">em breve</span></span></span>
+  <span class="dataline">IBGE · IDHM 1991–2010</span>
+</header>
+
+<main id="main" class="app">
+  <section class="empty" aria-labelledby="empty-h">
+    <p class="overline">Dados públicos · IBGE</p>
+    <h1 id="empty-h">Pergunte em linguagem natural. Receba a resposta com a fonte.</h1>
+    <p class="lead">O sistema interpreta a pergunta, consulta dados públicos reais, valida o resultado e apresenta
+    evidência — tabelas, gráficos e mapas — com metodologia e limitações declaradas.
+    <strong>Se a evidência não existir, ele diz que não sabe.</strong></p>
+    <p class="coverage"><b>Dados disponíveis no MVP:</b> IDHM municipal brasileiro — edições 1991, 2000 e 2010 (IBGE)</p>
+    <div class="starters" role="group" aria-label="Sugestões de perguntas de exemplo">
+      <button class="starter" type="button"><span class="n">01</span><span class="q">Como o IDHM dos municípios brasileiros evoluiu entre 1991, 2000 e 2010?</span></button>
+      <button class="starter" type="button"><span class="n">02</span><span class="q">Quais componentes (renda, educação, longevidade) mais se associam às mudanças do IDHM?</span></button>
+      <button class="starter" type="button"><span class="n">03</span><span class="q">Quais municípios apresentaram a maior melhora do IDHM entre as edições?</span></button>
+    </div>
+    <p class="note">Suas perguntas ficam na sessão local (sem conta). Histórico completo e dashboard chegam após o MVP.</p>
+  </section>
+</main>
+
+<form class="composer" aria-label="Fazer uma pergunta">
+  <label class="sr" for="q">Sua pergunta sobre dados públicos</label>
+  <textarea id="q" rows="1" maxlength="500" placeholder="Ex.: Como o IDHM municipal evoluiu entre 1991, 2000 e 2010?"></textarea>
+  <div class="row">
+    <span class="hint">Enter envia · Shift+Enter quebra linha · 0/500</span>
+    <button class="btn" type="submit">Perguntar</button>
+  </div>
+</form>
+</body>
+</html>

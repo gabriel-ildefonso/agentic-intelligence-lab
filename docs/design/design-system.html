@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX-01 · Design System — Agentic Intelligence Lab (MVP)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F5F2; --surface:#FFFFFF; --surface-2:#FBFAF7;
+  --ink:#1F1E1C; --ink-2:#5B574F; --ink-3:#8A857A;
+  --border:#E3E0D8; --border-strong:#C9C4B8; --border-input:#8A857A;
+  --accent:#0D5C55; --accent-deep:#0A4A44; --accent-soft:#E6F0EE;
+  --warn:#7A4A00; --warn-bg:#FBF1DE; --warn-line:#D9B874;
+  --danger:#B3261E; --danger-bg:#FBEDEA; --danger-line:#D99A92;
+  --ok:#1E6E3E; --ok-bg:#E9F3EC; --ok-line:#9CC4A6;
+  --r-card:10px; --r-ctl:6px; --r-chip:999px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --sh1:0 1px 2px rgba(31,30,28,.05); --sh2:0 4px 12px rgba(31,30,28,.08);
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --f-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-ui);padding:var(--s7) var(--s5)}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font:600 34px/1.2 var(--f-display);margin:0 0 var(--s2)}
+h2{font:600 22px/1.3 var(--f-display);margin:var(--s7) 0 var(--s3);padding-top:var(--s4);border-top:1px solid var(--border)}
+h2:first-of-type{border-top:0;padding-top:0}
+p{margin:0 0 var(--s3)}
+.small{font-size:13px;color:var(--ink-2)}
+.kicker{font:500 12px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:var(--s2)}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);overflow:hidden;font-size:13.5px}
+th{font:500 12px var(--f-ui);text-align:left;color:var(--ink-2);padding:10px var(--s3);border-bottom:1px solid var(--border);background:var(--surface-2)}
+td{padding:10px var(--s3);border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.mono{font-family:var(--f-mono);font-size:12.5px}
+.swatch{display:inline-block;width:34px;height:24px;border-radius:5px;border:1px solid var(--border);vertical-align:middle}
+.grid{display:grid;gap:var(--s4);grid-template-columns:1fr}
+@media(min-width:800px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--sh1);padding:var(--s4)}
+.chip{display:inline-block;font-size:12px;font-weight:500;padding:3px 10px;border-radius:var(--r-chip);border:1px solid var(--border)}
+.chip.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-line)}
+.chip.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+.chip.danger{background:var(--danger-bg);color:var(--danger);border-color:var(--danger-line)}
+.chip.accent{background:var(--accent-soft);color:var(--accent-deep);border-color:var(--accent-soft)}
+.btn{display:inline-block;font:500 14px var(--f-ui);padding:9px 18px;border-radius:var(--r-ctl);border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent-deep)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.typ{margin:0}
+.t-display{font:600 32px/1.2 var(--f-display)}
+.t-h2{font:600 22px/1.3 var(--f-display)}
+.t-body{font:400 15px/1.55 var(--f-ui)}
+.t-small{font:400 13px/1.5 var(--f-ui);color:var(--ink-2)}
+.t-mono{font:500 13px/1.4 var(--f-mono)}
+.scale-row{display:flex;align-items:baseline;gap:var(--s4);padding:var(--s3) 0;border-bottom:1px dashed var(--border)}
+.scale-row:last-child{border-bottom:0}
+.scale-label{flex:0 0 130px;font-size:12px;color:var(--ink-3)}
+.sp{display:inline-block;background:var(--accent-soft);border:1px solid var(--accent-soft)}
+.principle{border-left:3px solid var(--accent);padding:var(--s2) var(--s4);margin:0 0 var(--s4);background:var(--surface);border-radius:0 var(--r-ctl) var(--r-ctl) 0}
+.principle strong{display:block;font:600 16px var(--f-ui);margin-bottom:2px}
+.note{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--ink);border-radius:var(--r-ctl);padding:var(--s3) var(--s4);font-size:13.5px}
+code{font-family:var(--f-mono);font-size:12.5px;background:var(--surface-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">UX-01 · Agentic Intelligence Lab · MVP</p>
+    <h1>Design System enxuto</h1>
+    <p class="small">Tokens visuais do chat analítico. Fonte única da verdade para o frontend Angular 21:
+    cada <code>--token</code> abaixo vira um SCSS/SCSS variable + CSS custom property no app.
+    Superfície-alvo: <strong>Monitor</strong> (o usuário acompanha estado mudar e lê resultados fundamentados)
+    com papel secundário de <strong>Operate</strong> (digitar perguntas). Nenhuma superfície tem hero, gradiente ou cartão-de-feature.</p>
+  </header>
+
+  <h2>Princípios</h2>
+  <div class="principle"><strong>1. Evidência primeiro</strong>Todo número exibido vem de uma fonte consultável. Se o sistema não consegue fundamentar, ele não exibe — “não sei” tem o mesmo status visual de “sei”.</div>
+  <div class="principle"><strong>2. Transparência é a funcionalidade</strong>Etapas de execução, fontes, metodologia e limitações são primeiras classes no layout (rail à direita), não rodapé ou modal escondido.</div>
+  <div class="principle"><strong>3. Densidade com ritmo</strong>Dados densos, hierarquia por escala e espaço (não por caixa). Bordas 1px &gt; sombras; um único tom de elevação para conteúdo ativo.</div>
+  <div class="principle"><strong>4. Estados honestos</strong>“Sem evidências suficientes” (recusa, âmbar) é diferente de “falhou” (erro, vermelho). Cada um tem desenho, copy e ação própria.</div>
+  <div class="principle"><strong>5. Um acento, sem mais</strong>Teal profundo é a única cor de marca. Verde/âmbar/vermelho existem só para semântica de validação. Nada de indigo/violeta, nada de gradiente.</div>
+
+  <h2>Cor</h2>
+    <p class="small">Todos os pares de texto passam em WCAG AA (≥ 4,5:1); <code>ink-3</code> passa em AA para grande
+    (≥ 3:1) e só é usado em meta-texto, rótulos não essenciais e placeholders. Contrastes calculados (fórmula WCAG 2.x):</p>
+  <table>
+    <thead><tr><th style="width:64px">Amostra</th><th>Token</th><th>Hex</th><th>Uso</th><th>Contraste</th></tr></thead>
+    <tbody>
+      <tr><td><span class="swatch" style="background:#F6F5F2"></span></td><td><code>--bg</code></td><td class="mono">F6F5F2</td><td>Fundo da página (papel quente)</td><td>—</td></tr>
+      <tr><td><span class="swatch" style="background:#FFFFFF"></span></td><td><code>--surface</code></td><td class="mono">FFFFFF</td><td>Cartões, painéis, inputs</td><td>—</td></tr>
+      <tr><td><span class="swatch" style="background:#1F1E1C"></span></td><td><code>--ink</code></td><td class="mono">1F1E1C</td><td>Texto principal, títulos</td><td>16,66:1 (AAA)</td></tr>
+      <tr><td><span class="swatch" style="background:#5B574F"></span></td><td><code>--ink-2</code></td><td class="mono">5B574F</td><td>Texto secundário, detalhes de etapas</td><td>7,19:1 (AAA)</td></tr>
+      <tr><td><span class="swatch" style="background:#8A857A"></span></td><td><code>--ink-3</code></td><td class="mono">8A857A</td><td>Meta-texto, placeholders, timestamps</td><td>3,67:1 (AA grande)</td></tr>
+      <tr><td><span class="swatch" style="background:#0D5C55"></span></td><td><code>--accent</code></td><td class="mono">0D5C55</td><td>Ação primária, links, estado “executando”</td><td>7,84:1 (AAA)</td></tr>
+      <tr><td><span class="swatch" style="background:#0A4A44"></span></td><td><code>--accent-deep</code></td><td class="mono">0A4A44</td><td>Hover do acento, texto sobre <code>--accent-soft</code></td><td>8,70:1 (AAA)</td></tr>
+      <tr><td><span class="swatch" style="background:#E6F0EE"></span></td><td><code>--accent-soft</code></td><td class="mono">E6F0EE</td><td>Fundo de pergunta do usuário, chips de estado</td><td>—</td></tr>
+      <tr><td><span class="swatch" style="background:#1E6E3E"></span></td><td><code>--ok</code></td><td class="mono">1E6E3E</td><td>Validação passou, sucesso</td><td>6,26:1</td></tr>
+      <tr><td><span class="swatch" style="background:#7A4A00"></span></td><td><code>--warn</code></td><td class="mono">7A4A00</td><td>Validação com avisos, <strong>recusa honesta</strong></td><td>7,48:1 (AAA)</td></tr>
+      <tr><td><span class="swatch" style="background:#B3261E"></span></td><td><code>--danger</code></td><td class="mono">B3261E</td><td>Falha técnica, erro</td><td>6,54:1</td></tr>
+      <tr><td colspan="2">Fundos semânticos</td><td colspan="3" class="mono">ok-bg E9F3EC · warn-bg FBF1DE · danger-bg FBEDEA (texto semântico sobre cada fundo: 5,51 / 6,68 / 5,73:1 — todos AA)</td></tr>
+      <tr><td><span class="swatch" style="background:#E3E0D8"></span></td><td><code>--border</code> / <code>--border-strong</code></td><td class="mono">E3E0D8 / C9C4B8</td><td>Separação visual (não-informativa). <strong>Exceção:</strong> borda de input e button usa <code>--border-input</code> <span class="mono">#8A857A</span> (3,67:1, AA para identificação de componente)</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Regra: cor nunca é o único canal — todo estado tem ícone + texto (ex.: etapa concluída = ✓ + “Interpretação”, nunca só verde).</p>
+
+  <h2>Tipografia</h2>
+  <p class="small">Duas famílias, propósito editorial + produto de dados: <strong>Fraunces</strong> (títulos de resposta e
+  destaques — transmite “documento fundamentado”, não “app de SaaS”) e <strong>IBM Plex Sans/Mono</strong> (UI e números).
+  Numerais sempre em mono tabular. Fallbacks: Georgia / system-ui / ui-monospace (a grada funciona offline).</p>
+  <div class="card">
+    <div class="scale-row"><span class="scale-label">Display · 32/38 · Fraunces 600</span><span class="typ t-display">O IDHM municipal avançou em todas as edições.</span></div>
+    <div class="scale-row"><span class="scale-label">H2 resposta · 22/28 · Fraunces 600</span><span class="typ t-h2">Evidência: IDH agregado por edição, 5.570 municípios.</span></div>
+    <div class="scale-row"><span class="scale-label">Corpo · 15/23 · Plex Sans 400</span><span class="typ t-body">Entre 1991 e 2010, o índice agregado subiu de 0,58 para 0,71; a desaceleração após 2000 está associada a renda, não a longevidade.</span></div>
+    <div class="scale-row"><span class="scale-label">Meta · 13/19 · Plex Sans 400</span><span class="typ t-small">IBGE · SIDRA — IDHM 2010 · obtido 2026-12-23 15:04 · 42 s · 38,4k tokens</span></div>
+    <div class="scale-row"><span class="scale-label">Mono · 13/18 · Plex Mono 500</span><span class="typ t-mono">0,612 &nbsp; 0,664 &nbsp; 0,741 &nbsp; +0,129</span></div>
+  </div>
+
+  <h2>Espaço, raio, elevação</h2>
+  <div class="grid grid-2">
+    <div class="card">
+      <p class="small" style="margin-top:0">Escala de 4px — só esses valores (grid estrito, nada de 7px/13px):</p>
+      <p>
+        <span class="sp" style="width:4px;height:4px"></span> 4 &nbsp;
+        <span class="sp" style="width:8px;height:8px"></span> 8 &nbsp;
+        <span class="sp" style="width:12px;height:12px"></span> 12 &nbsp;
+        <span class="sp" style="width:16px;height:16px"></span> 16 &nbsp;
+        <span class="sp" style="width:24px;height:24px"></span> 24 &nbsp;
+        <span class="sp" style="width:32px;height:32px"></span> 32 &nbsp;
+        <span class="sp" style="width:48px;height:48px"></span> 48 &nbsp;
+        <span class="sp" style="width:64px;height:64px"></span> 64
+      </p>
+      <p class="small">Raio: cartão 10px · controle 6px · chip 999px. Elevação: 1px border + sombra leve (sh1) para cards em repouso; sh2 só para painéis ativos/hover. Sem sombras dramáticas.</p>
+    </div>
+    <div class="card">
+      <p class="small" style="margin-top:0">Primitivas de componente (estado padrão no wireframe 00-index):</p>
+      <p><span class="chip ok">Concluído</span> <span class="chip warn">Sem evidências</span> <span class="chip danger">Falhou</span> <span class="chip accent">Executando</span></p>
+      <p><button class="btn">Perguntar</button> <button class="btn ghost">Tentar novamente</button> <button class="btn" disabled>Desabilitado</button></p>
+      <p class="small">Botão primário: fundo accent, texto branco (7,84:1). Ghost: borda accent, texto accent-deep. Focus visível: outline 2px <code>--accent</code> com offset 2px (nunca removido).</p>
+    </div>
+  </div>
+
+  <h2>Movimento</h2>
+  <p class="small">Movimento só para informar mudança de estado — nunca decorativo. Transições 150ms ease-out (hover/focus/dropdown);
+  spinner da etapa atual 900ms linear; novos cards entram com fade de 150ms (sem slide). <code>prefers-reduced-motion: reduce</code>:
+  spinner vira indicador estático (“Executando…” + texto), fades viram instantâneos. Scroll automático para a nova resposta
+  mantém o comportamento (é conteúdo, não decoração) mas sem animação.</p>
+
+  <h2>Para o handoff Angular</h2>
+  <div class="note">
+    Tokens vivem em um único arquivo de SCSS (ex.: <code>styles/_tokens.scss</code>) com os mesmos nomes CSS-custom-property;
+    nenhum componente estiliza cor/espaço “na mão”. A especificação de componentes, estados e acessibilidade está em
+    <a href="component-spec.md">component-spec.md</a>; wireframes em <a href="wireframes/00-index.html">wireframes/</a>;
+    fluxo de navegação em <a href="nav-flow.html">nav-flow.html</a>.
+  </div>
+</div>
+</body>
+</html>
